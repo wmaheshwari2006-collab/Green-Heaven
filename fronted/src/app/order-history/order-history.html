@@ -1,0 +1,43 @@
+<div class="order-history-container">
+
+    <h1>📦 My Order History</h1>
+    <p class="subtitle">Your Previous Orders</p>
+
+    <div *ngIf="orders.length > 0; else noOrders">
+
+        <div class="order-card" *ngFor="let order of orders">
+
+            <div class="order-header">
+                <h2>Order #{{ order.id }}</h2>
+                <span class="status"> {{ order.status || 'Placed' }} </span>
+            </div>
+
+            <div class="order-details" *ngFor="let item of (order.items || order.products || [])">
+
+                <img [src]="item.image" [alt]="item.name">
+
+                <div>
+                    <h3>{{ item.name }}</h3>
+                    <p>Price: ₹{{ item.price }}</p>
+                    <p>Quantity: {{ item.quantity || 1 }}</p>
+                </div>
+
+            </div>
+
+            <div class="order-footer">
+                <p><b>Order Date:</b> {{ order.date || order.orderDate || 'Not Available' }}</p>
+                <h3>Total Amount: ₹{{ order.total || order.totalAmount || 0 }}</h3>
+            </div>
+
+        </div>
+
+    </div>
+
+    <ng-template #noOrders>
+        <div class="empty-orders">
+            <h2>📭 No Orders Yet!</h2>
+            <p>Your previous orders will appear here.</p>
+        </div>
+    </ng-template>
+
+</div>

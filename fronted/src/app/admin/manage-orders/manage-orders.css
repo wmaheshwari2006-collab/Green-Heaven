@@ -1,0 +1,164 @@
+.dash-wrapper {
+    display: flex;
+    min-height: 100vh;
+    background: #f4f7f4;
+    font-family: 'Segoe UI', sans-serif
+}
+
+.dash-sidebar {
+    width: 250px;
+    background: #1a3c2a;
+    color: white;
+    padding: 25px;
+    display: flex;
+    flex-direction: column
+}
+
+.dash-sidebar h2 {
+    font-size: 22px;
+    margin-bottom: 30px
+}
+
+.dash-sidebar nav a {
+    display: block;
+    padding: 12px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-bottom: 8px;
+    color: #c8e6c9
+}
+
+.dash-sidebar nav a.active,
+.dash-sidebar nav a:hover {
+    background: #2e7d32;
+    color: white
+}
+
+.back-btn {
+    margin-top: auto;
+    background: transparent;
+    border: 1px solid #4caf50;
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer
+}
+
+.dash-main {
+    flex: 1;
+    padding: 25px
+}
+
+.dash-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px
+}
+
+.dash-top h1 {
+    font-size: 28px;
+    color: #1a3c2a;
+    margin: 0
+}
+
+.dash-top p {
+    color: #777;
+    margin: 5px 0 0 0
+}
+
+.filter-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px
+}
+
+.filter-bar input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px
+}
+
+.filter-bar select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px
+}
+
+.table-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08)
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse
+}
+
+th {
+    background: #f8f9fa;
+    padding: 15px;
+    text-align: left;
+    color: #555;
+    font-size: 13px
+}
+
+td {
+    padding: 12px 15px;
+    border-top: 1px solid #eee;
+    vertical-align: middle
+}
+
+td small {
+    display: block;
+    color: #888;
+    font-size: 12px;
+    margin-top: 3px
+}
+
+.badge {
+    background: #fff3e0;
+    color: #e65100;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700
+}
+
+.badge.del {
+    background: #e8f5e9;
+    color: #2e7d32
+}
+
+.badge.can {
+    background: #ffebee;
+    color: #c62828
+}
+
+.actions {
+    display: flex;
+    gap: 8px
+}
+
+.edit-btn {
+    background: #e3f2fd;
+    color: #1565c0;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600
+}
+
+.del-btn {
+    background: #ffebee;
+    color: #c62828;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600
+}

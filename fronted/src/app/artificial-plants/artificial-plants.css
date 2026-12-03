@@ -1,0 +1,139 @@
+.plant-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 25px auto;
+}
+
+.artificial-section {
+    text-align: center;
+    padding: 40px 20px;
+    background: #f1f8e9;
+}
+
+.artificial-section h1 {
+    color: #174d2b;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.artificial-section>p {
+    color: #456b45;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.plant-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.plant-card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #ccc;
+    transition: 0.3s;
+}
+
+.plant-card:hover {
+    transform: translateY(-6px);
+}
+
+.plant-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.plant-card h3 {
+    color: #174d2b;
+    margin: 15px 0;
+}
+
+.plant-card p {
+    margin-bottom: 15px;
+    font-size: 17px;
+}
+
+.plant-card button {
+    background: #174d2b;
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.plant-card button:hover {
+    background: #2e7d32;
+}
+
+/* CART DESIGN */
+
+.cart-section {
+    background: white;
+    padding: 25px;
+    margin: 40px auto;
+    max-width: 800px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.cart-section h2 {
+    color: #245c35;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.cart-item {
+    background: #f1f8f1;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.cart-item h3 {
+    color: #245c35;
+}
+
+.cart-item button {
+    background: #d9534f;
+    color: white;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.cart-item button:hover {
+    background: #b52b27;
+}
+
+.cart-section h3:last-child {
+    color: #287a42;
+    text-align: right;
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+    .plant-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .plant-container {
+        grid-template-columns: 1fr;
+    }
+}

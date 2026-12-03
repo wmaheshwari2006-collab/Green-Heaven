@@ -1,0 +1,104 @@
+<div class="profile-container">
+
+    <div class="profile-card">
+
+        <div class="profile-icon">👤</div>
+
+        <h2>My Profile</h2>
+        <p>Welcome to Green Heaven 🌿</p>
+
+        <!-- Profile Details -->
+        <div class="profile-details" *ngIf="!editMode && !changePasswordMode">
+
+            <div class="detail">
+                <strong>Full Name:</strong>
+                <span>{{ user?.name || 'Not Added' }}</span>
+            </div>
+
+            <div class="detail">
+                <strong>Email:</strong>
+                <span>{{ user?.email || 'Not Added' }}</span>
+            </div>
+
+            <div class="detail">
+                <strong>Mobile Number:</strong>
+                <span>{{ user?.mobile || 'Not Added' }}</span>
+            </div>
+
+            <div class="detail">
+                <strong>Address:</strong>
+                <span>{{ user?.address || 'Not Added' }}</span>
+            </div>
+
+        </div>
+
+        <!-- Edit Profile -->
+        <div class="profile-details" *ngIf="editMode">
+
+            <h3>✏️ Edit Profile</h3>
+
+            <label>Full Name</label>
+            <input type="text" [(ngModel)]="user.name" placeholder="Enter Full Name">
+
+            <label>Email Address</label>
+            <input type="email" [(ngModel)]="user.email" placeholder="Enter Email">
+
+            <label>Mobile Number</label>
+            <input type="tel" [(ngModel)]="user.mobile" placeholder="Enter Mobile Number">
+
+            <label>Address</label>
+            <textarea [(ngModel)]="user.address" placeholder="Enter Address"></textarea>
+
+            <button class="save-btn" (click)="saveProfile()">
+                💾 Save Changes
+            </button>
+
+        </div>
+
+        <!-- Change Password -->
+        <div class="profile-details" *ngIf="changePasswordMode">
+
+            <h3>🔐 Change Password</h3>
+
+            <label>Old Password</label>
+            <input type="password" [(ngModel)]="oldPassword" placeholder="Enter Old Password">
+
+            <label>New Password</label>
+            <input type="password" [(ngModel)]="newPassword" placeholder="Enter New Password">
+
+            <label>Confirm New Password</label>
+            <input type="password" [(ngModel)]="confirmNewPassword" placeholder="Confirm New Password">
+
+            <button class="save-btn" (click)="changePassword()">
+                Update Password
+            </button>
+
+        </div>
+
+        <!-- Messages -->
+        <p class="success-message" *ngIf="message">
+            {{ message }}
+        </p>
+
+        <!-- Buttons -->
+        <button class="edit-btn" *ngIf="!editMode && !changePasswordMode" (click)="editProfile()">
+            ✏️ Edit Profile
+        </button>
+
+        <button class="password-btn" *ngIf="!editMode && !changePasswordMode" (click)="showChangePassword()">
+            🔐 Change Password
+        </button>
+
+        <button class="logout-btn" (click)="logout()">
+            🚪 Logout
+        </button>
+
+        <br>
+
+        <a routerLink="/home" class="home-link">
+            Back to Home
+        </a>
+
+    </div>
+
+</div>

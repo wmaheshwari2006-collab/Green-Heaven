@@ -1,0 +1,133 @@
+<div class="dash-wrapper">
+    <div class="dash-sidebar">
+        <div class="brand"><span>🌿</span> Green Heaven</div>
+        <nav>
+            <a class="active">🏠 Dashboard</a>
+            <a (click)="goPlants()">🌱 Manage Plants</a>
+            <a (click)="goOrders()">📦 Manage Orders</a>
+            <a (click)="goCategories()">📂 Manage Categories</a>
+            <a (click)="goUsers()">👥 Manage Users</a>
+            <a (click)="goReports()">📊 Reports</a>
+            <a (click)="goFeedback()">💬 Feedback</a>
+            <a (click)="goContacts()">📩 Customer Contacts</a>
+            <a class="logout" (click)="logout()">🚪 Logout</a>
+        </nav>
+    </div>
+
+    <div class="dash-main">
+        <div class="top-row">
+            <div class="card chart-card">
+                <div class="card-head">
+                    <h3>📊 Weekly Sales</h3>
+                    <span>Last 7 days performance</span>
+                </div>
+                <div class="chart-box"><canvas id="salesChart"></canvas></div>
+                <div class="chart-stats">
+                    <div><b>₹12.4k</b>
+                        <p>Today</p>
+                    </div>
+                    <div><b class="green">+18%</b>
+                        <p>Growth</p>
+                    </div>
+                    <div><b>86</b>
+                        <p>Orders</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-col">
+                <div class="card welcome-card">
+                    <div class="welcome-text">
+                        <div class="icon">🌿</div>
+                        <div>
+                            <h2>Welcome back, Maahi ✨</h2>
+                            <p>Here's what's happening in your nursery today</p>
+                        </div>
+                    </div>
+                    <button (click)="goPlants()">+ Add New Plant</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="card stat">
+                        <h2>124</h2>
+                        <p>Total Plants</p><span class="up">+2 this week</span>
+                    </div>
+                    <div class="card stat">
+                        <h2>86</h2>
+                        <p>Total Orders</p><span class="up">+3 new</span>
+                    </div>
+                    <div class="card stat">
+                        <h2>54</h2>
+                        <p>Total Users</p><span class="up">+5 this month</span>
+                    </div>
+                    <div class="card stat">
+                        <h2>₹84,500</h2>
+                        <p>Total Revenue</p><span>This month</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-row">
+            <div class="card popular-card">
+                <h3>🌺 Popular Categories</h3>
+                <div class="cat-row"><span>Natural Plants</span>
+                    <div class="bar">
+                        <div style="width:85%"></div>
+                    </div><b>85%</b>
+                </div>
+                <div class="cat-row"><span>Artificial Plants</span>
+                    <div class="bar">
+                        <div style="width:65%; background:#f97316"></div>
+                    </div><b>65%</b>
+                </div>
+                <div class="cat-row"><span>Medicinal</span>
+                    <div class="bar">
+                        <div style="width:50%; background:#7c3aed"></div>
+                    </div><b>50%</b>
+                </div>
+                <div class="cat-row"><span>Flowering</span>
+                    <div class="bar">
+                        <div style="width:40%; background:#0ea5e9"></div>
+                    </div><b>40%</b>
+                </div>
+            </div>
+
+            <div class="card recent-card">
+                <h3>📋 Recent Orders</h3>
+                <table>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Plant</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                    <tr>
+                        <td>Priya Sharma</td>
+                        <td>Money Plant</td>
+                        <td>05 Dec</td>
+                        <td><span class="badge green">Confirmed</span></td>
+                    </tr>
+                    <tr>
+                        <td>Sneha Patil</td>
+                        <td>Snake Plant</td>
+                        <td>07 Dec</td>
+                        <td><span class="badge yellow">Pending</span></td>
+                    </tr>
+                    <tr>
+                        <td>Anjali Deshmukh</td>
+                        <td>Tulsi Plant</td>
+                        <td>08 Dec</td>
+                        <td><span class="badge green">Confirmed</span></td>
+                    </tr>
+                    <tr>
+                        <td>Rahul Desai</td>
+                        <td>Rose Plant</td>
+                        <td>09 Dec</td>
+                        <td><span class="badge green">Confirmed</span></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,70 @@
+<div class="search-container">
+
+    <h1>🌿 Search Plants</h1>
+
+    <div class="filter-box">
+
+        <input type="text" [(ngModel)]="searchText" placeholder="Search your favourite plant...">
+
+        <select [(ngModel)]="selectedCategory">
+            <option value="All">All Categories</option>
+            <option value="Natural">Natural Plants</option>
+            <option value="Artificial">Artificial Plants</option>
+        </select>
+
+        <select [(ngModel)]="sortPrice">
+            <option value="">Sort By Price</option>
+            <option value="low">Low to High</option>
+            <option value="high">High to Low</option>
+        </select>
+
+        <input type="number" [(ngModel)]="minPrice" placeholder="Minimum Price (₹)" min="0">
+
+        <input type="number" [(ngModel)]="maxPrice" placeholder="Maximum Price (₹)" min="0">
+
+        <button (click)="clearFilters()">Clear Filters</button>
+
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="no-result">
+        <h2>Loading Plants... 🌱</h2>
+    </div>
+
+    <!-- Error -->
+    <div *ngIf="!loading && errorMessage" class="no-result">
+        <h2>{{ errorMessage }}</h2>
+        <button (click)="loadPlants()">Try Again</button>
+    </div>
+
+    <!-- Plants -->
+    <div class="plant-grid" *ngIf="!loading && !errorMessage">
+
+        <div class="plant-card" *ngFor="let plant of filteredPlants">
+
+            <img [src]="plant.image" [alt]="plant.name"
+                (error)="plant.image='https://placehold.co/500x400?text=Plant+Image'">
+
+            <h2>{{ plant.name }}</h2>
+
+            <h3>₹{{ plant.price }}</h3>
+
+            <p>{{ plant.category }} Plant</p>
+
+            <button (click)="addToCart(plant)">
+                🛒 Add to Cart
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- No Results -->
+    <div *ngIf="!loading && !errorMessage && filteredPlants.length === 0" class="no-result">
+
+        <h2>No Plants Found! 🌱</h2>
+        <p>Try another search or category.</p>
+
+    </div>
+
+</div>

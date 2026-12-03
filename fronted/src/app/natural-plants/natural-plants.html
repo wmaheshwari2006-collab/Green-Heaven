@@ -1,0 +1,97 @@
+<section class="product-section">
+
+    <h1>🌱 Natural Plants Collections</h1>
+
+    <p>Bring Freshness and Nature Into Your Home!</p>
+
+    <p class="plants-count">
+        Plants Count: {{ plants.length }}
+    </p>
+
+    <!-- Loading -->
+    <div *ngIf="loading">
+        <p>Loading Natural Plants...</p>
+    </div>
+
+    <!-- Natural Plants -->
+    <div class="plants" *ngIf="!loading && !errorMessage && plants.length > 0">
+
+        <div class="plant" *ngFor="let plant of plants">
+
+            <img [src]="plant.image" [alt]="plant.name">
+
+            <h3>{{ plant.name }}</h3>
+
+            <p>Price: ₹{{ plant.price }}</p>
+
+            <button (click)="addToCart(plant)">
+                🛒 Add to Cart
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Error -->
+    <div *ngIf="!loading && errorMessage">
+        <p>{{ errorMessage }}</p>
+    </div>
+
+    <!-- No Plants -->
+    <div *ngIf="!loading && !errorMessage && plants.length === 0">
+        <p>No Natural Plants Available!</p>
+    </div>
+
+    <!-- Shopping Cart -->
+    <div class="cart-section">
+
+        <h2>🛒 My Shopping Cart</h2>
+
+        <!-- Empty Cart -->
+        <div *ngIf="cart.length === 0">
+            <p>Your Cart is Empty!</p>
+        </div>
+
+        <!-- Cart Items -->
+        <div *ngFor="let item of cart; let i = index" class="cart-item">
+
+            <h3>{{ item.name }}</h3>
+
+            <p>Price: ₹{{ item.price }}</p>
+
+            <!-- Quantity -->
+            <div class="quantity-box">
+
+                <button (click)="decreaseQuantity(i)">
+                    −
+                </button>
+
+                <span>{{ item.quantity }}</span>
+
+                <button (click)="increaseQuantity(item)">
+                    +
+                </button>
+
+            </div>
+
+            <p>
+                Subtotal: ₹{{ item.price * item.quantity }}
+            </p>
+
+            <button (click)="removeFromCart(i)">
+                Remove
+            </button>
+
+        </div>
+
+        <!-- Total -->
+        <h3>Total Amount: ₹{{ totalAmount }}</h3>
+
+    </div>
+
+    <!-- Checkout -->
+    <button class="checkout-btn" (click)="checkout()" [disabled]="cart.length === 0">
+        Proceed to Checkout 🛒
+    </button>
+
+</section>

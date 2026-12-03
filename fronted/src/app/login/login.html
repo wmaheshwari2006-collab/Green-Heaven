@@ -1,0 +1,42 @@
+<div class="login-page">
+
+    <div class="login-card">
+
+        <div class="login-icon">🌿</div>
+
+        <h2>Welcome Back!</h2>
+        <p class="subtitle">Login to your Green Heaven account</p>
+
+        <form (ngSubmit)="loginUser()">
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email" [(ngModel)]="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" [(ngModel)]="password" placeholder="Enter your password"
+                    required>
+            </div>
+
+            <p class="error-message" *ngIf="message">
+                {{ message }}
+            </p>
+
+            <button type="submit" class="login-btn">
+                Login to Account
+            </button>
+
+        </form>
+
+        <p class="signup-text">
+            Don't have an account?
+            <a routerLink="/signup">Register</a>
+        </p>
+
+        <p class="footer-text">🌱 Grow Happiness with Green Heaven</p>
+
+    </div>
+
+</div>

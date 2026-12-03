@@ -1,0 +1,37 @@
+<div class="success-container">
+
+    <div class="success-box">
+
+        <h1>🎉 Order Placed Successfully!</h1>
+
+        <h2>Thank You for Shopping with Green Heaven 🌿</h2>
+
+        <p>Your order has been confirmed.</p>
+
+        <div *ngIf="order">
+
+            <h2>Customer Details</h2>
+
+            <p><b>Name:</b> {{ order.customerName }}</p>
+
+            <p><b>Mobile:</b> {{ order.mobileNumber }}</p>
+
+            <p><b>Address:</b> {{ order.address }}</p>
+
+            <h2>Order Summary</h2>
+
+            <div *ngFor="let item of order.items">
+                <p>{{ item.name }} - ₹{{ item.price }} × {{ item.quantity }}</p>
+            </div>
+
+            <h3>Total Amount: ₹{{ order.total }}</h3>
+
+        </div>
+
+        <a routerLink="/home" class="home-btn">
+            Continue Shopping 🛒
+        </a>
+
+    </div>
+
+</div>

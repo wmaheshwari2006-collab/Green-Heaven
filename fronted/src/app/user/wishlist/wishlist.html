@@ -1,0 +1,33 @@
+<div class="wish-wrap">
+    <div class="wish-header">
+        <h1>My Wishlist <span>💚</span></h1>
+        <p *ngIf="wishlistItems.length > 0">{{wishlistItems.length}} favourite plants</p>
+    </div>
+
+    <div *ngIf="wishlistItems.length === 0" class="empty">
+        <div class="icon">🌿</div>
+        <h2>Your wishlist is empty</h2>
+        <p>Click on ♥ on any plant to save</p>
+        <a routerLink="/shop" class="btn">Browse Plants</a>
+    </div>
+
+    <div *ngIf="wishlistItems.length > 0" class="grid">
+        <div class="card" *ngFor="let item of wishlistItems">
+            <div class="img-box">
+                <img [src]="item.image" [alt]="item.name">
+                <button class="close" (click)="removeItem(item.id)">✕</button>
+            </div>
+            <div class="details">
+                <h3>{{item.name}}</h3>
+                <p class="cat">{{item.category || 'Indoor Plant'}}</p>
+                <div class="price">₹{{item.price}} <span>₹{{item.price + 100}}</span></div>
+                <div class="btns">
+                    <button class="cart" (click)="addToCart(item)">Add to Cart</button>
+                    <a class="view" [routerLink]="['/shop']">View</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button *ngIf="wishlistItems.length > 0" class="clear" (click)="clearAll()">Clear Wishlist</button>
+</div>

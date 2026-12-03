@@ -1,0 +1,35 @@
+<div class="page-header">
+    <div>
+        <h2>Manage Categories</h2>
+        <p>Organize your plant collections</p>
+    </div>
+    <div class="add-box">
+        <input type="text" [(ngModel)]="newCategory" placeholder="Enter New Category Name">
+        <button (click)="addCategory()"><span>+</span> Add Category</button>
+    </div>
+</div>
+
+<div class="grid">
+    <div class="card" *ngFor="let cat of categories">
+        <div class="card-top">
+            <div class="icon">{{cat.image}}</div>
+            <div class="count">{{cat.count}} items</div>
+        </div>
+
+        <div *ngIf="editingId !== cat.id" class="card-body">
+            <h3>{{cat.name}}</h3>
+            <div class="actions">
+                <button class="btn-edit" (click)="startEdit(cat)">✏️ Edit</button>
+                <button class="btn-delete" (click)="deleteCategory(cat.id)">🗑️ Delete</button>
+            </div>
+        </div>
+
+        <div *ngIf="editingId === cat.id" class="card-body edit-mode">
+            <input [(ngModel)]="editName" class="edit-input" placeholder="Category name">
+            <div class="actions">
+                <button class="btn-save" (click)="saveEdit(cat.id)">Save</button>
+                <button class="btn-cancel" (click)="editingId = null">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>

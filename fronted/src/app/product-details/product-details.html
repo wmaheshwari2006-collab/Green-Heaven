@@ -1,0 +1,55 @@
+<div class="product-details-container" *ngIf="plant">
+
+    <div class="product-image">
+        <img [src]="plant.image" [alt]="plant.name">
+    </div>
+
+    <div class="product-info">
+
+        <p class="category">{{ plant.category }} Plant</p>
+
+        <h1>{{ plant.name }}</h1>
+
+        <h2 class="price">₹{{ plant.price }}</h2>
+
+        <p class="description">
+            {{ plant.description }}
+        </p>
+
+        <div class="quantity-box">
+            <span>Quantity:</span>
+
+            <button (click)="decreaseQuantity()">−</button>
+            <strong>{{ quantity }}</strong>
+            <button (click)="increaseQuantity()">+</button>
+        </div>
+
+        <h3 class="total">
+            Total: ₹{{ plant.price * quantity }}
+        </h3>
+
+        <div class="buttons">
+            <button class="cart-btn" (click)="addToCart()">
+                🛒 Add to Cart
+            </button>
+
+            <button class="buy-btn" (click)="buyNow()">
+                Buy Now
+            </button>
+
+            <button class="wishlist-btn" (click)="addToWishlist()">
+                ❤️ Add to Wishlist
+            </button>
+        </div>
+
+        <a routerLink="/natural-plants" class="back-link">
+            ← Back to Plants
+        </a>
+
+    </div>
+
+</div>
+
+<div *ngIf="!plant" class="loading">
+    Loading Product Details...
+</div>

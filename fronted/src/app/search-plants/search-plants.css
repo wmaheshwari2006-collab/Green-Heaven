@@ -1,0 +1,139 @@
+.search-container {
+    padding: 35px 20px;
+    background: #f1f8f2;
+    min-height: 80vh;
+}
+
+.search-container h1 {
+    text-align: center;
+    color: #174d2b;
+    margin-bottom: 30px;
+}
+
+.filter-box {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 35px;
+}
+
+.filter-box input,
+.filter-box select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+    flex: 1;
+    min-width: 180px;
+}
+
+.filter-box button {
+    background: #174d2b;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.plant-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.plant-card {
+    background: white;
+    padding: 15px;
+    border-radius: 13px;
+    text-align: center;
+    box-shadow: 0 4px 12px #ccc;
+    transition: 0.3s;
+}
+
+.plant-card:hover {
+    transform: translateY(-5px);
+}
+
+.plant-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.plant-card h2 {
+    color: #174d2b;
+}
+
+.plant-card h3 {
+    color: #2e8b57;
+}
+
+.no-result {
+    text-align: center;
+    color: #174d2b;
+    margin-top: 50px;
+}
+
+@media (max-width: 600px) {
+    .search-container {
+        padding: 25px 12px;
+    }
+
+    .filter-box {
+        flex-direction: column;
+    }
+
+    .filter-box input,
+    .filter-box select,
+    .filter-box button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+.plant-card button {
+    background: #174d2b;
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.plant-card button:hover {
+    background: #2e7d32;
+}
+
+/* Minimum and Maximum Price Filter */
+
+.filter-box input[type="number"] {
+    width: 180px;
+    padding: 12px;
+    border: 1px solid #b8cbb8;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.filter-box input[type="number"]:focus {
+    border-color: #287a43;
+    box-shadow: 0 0 5px rgba(40, 122, 67, 0.25);
+}
+
+/* Responsive Price Filter */
+
+@media (max-width: 600px) {
+    .filter-box input[type="number"] {
+        width: 100%;
+    }
+}

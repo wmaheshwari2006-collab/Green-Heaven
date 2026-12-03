@@ -1,0 +1,156 @@
+.page {
+    background: #eef6ea;
+    min-height: 100vh;
+    padding: 30px 40px;
+    font-family: Inter, sans-serif
+}
+
+.center-title {
+    text-align: center;
+    margin: 0 0 28px
+}
+
+.center-title h1 {
+    margin: 0;
+    font-size: 42px;
+    font-weight: 900;
+    color: #123d20
+}
+
+.center-title p {
+    margin: 10px 0 0;
+    color: #6b7d6b;
+    font-size: 17px
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 26px
+}
+
+.s-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 24px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08)
+}
+
+.s-icon {
+    width: 62px;
+    height: 62px;
+    background: #e8f3e0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 14px;
+    font-size: 26px
+}
+
+.s-label {
+    color: #6b7d6b;
+    font-size: 14px
+}
+
+.s-value {
+    font-size: 48px;
+    font-weight: 900;
+    color: #123d20;
+    margin-top: 6px
+}
+
+.table-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 24px 26px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08)
+}
+
+.table-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px
+}
+
+.table-top h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    color: #123d20
+}
+
+.add {
+    background: #123d20;
+    color: #fff;
+    border: 0;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse
+}
+
+thead tr {
+    background: #d9e1d3
+}
+
+th {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 14px;
+    color: #3d4d3d
+}
+
+th:first-child {
+    border-radius: 12px 0 0 12px
+}
+
+th:last-child {
+    border-radius: 0 12px 12px 0
+}
+
+td {
+    padding: 18px 16px;
+    border-bottom: 1px solid #eef2eb;
+    font-size: 14px
+}
+
+.bold {
+    font-weight: 700;
+    color: #123d20
+}
+
+.badge {
+    background: #d9f2d9;
+    color: #123d20;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 12px
+}
+
+.view {
+    background: #123d20;
+    color: #fff;
+    border: 0;
+    padding: 7px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    margin-right: 8px
+}
+
+.del {
+    background: #fff;
+    color: #d32f2f;
+    border: 1px solid #ffc5c5;
+    padding: 7px 16px;
+    border-radius: 999px;
+    cursor: pointer
+}

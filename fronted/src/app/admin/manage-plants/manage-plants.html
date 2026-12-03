@@ -1,0 +1,56 @@
+<div class="page">
+    <div class="center-title">
+        <h1>Manage Plants</h1>
+        <p>Add, edit and manage your Green Heaven inventory</p>
+    </div>
+
+    <div class="stats">
+        <div class="s-card">
+            <div class="s-icon">🌿</div>
+            <div class="s-label">Total Plants</div>
+            <div class="s-value">84</div>
+        </div>
+        <div class="s-card">
+            <div class="s-icon">✅</div>
+            <div class="s-label">In Stock</div>
+            <div class="s-value">76</div>
+        </div>
+        <div class="s-card">
+            <div class="s-icon">⚠️</div>
+            <div class="s-label">Low Stock</div>
+            <div class="s-value">8</div>
+        </div>
+        <div class="s-card">
+            <div class="s-icon">💰</div>
+            <div class="s-label">Avg Price</div>
+            <div class="s-value">₹320</div>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <div class="table-top">
+            <h2>All Plants</h2>
+            <button class="add">+ Add New Plant</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Plant</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let p of plants">
+                    <td class="bold">🌱 {{p.name}}</td>
+                    <td>{{p.cat}}</td>
+                    <td class="bold">₹{{p.price}}</td>
+                    <td><span class="badge">{{p.stock}} left</span></td>
+                    <td><button class="view">Edit</button><button class="del">Delete</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

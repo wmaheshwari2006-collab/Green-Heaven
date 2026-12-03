@@ -1,0 +1,165 @@
+<!-- HEADER -->
+@if (!router.url.startsWith('/admin') && !router.url.startsWith('/user-dashboard')) {
+
+<header class="main-header">
+
+  <div class="header-top">
+
+    <!-- BRAND -->
+    <a routerLink="/home" class="brand">
+      <span class="brand-icon">🌿</span>
+      <div class="brand-text">
+        <h1>Green Heaven</h1>
+        <span>Bring Nature Into Your Home</span>
+      </div>
+    </a>
+
+    <!-- DELIVERY LOCATION -->
+    <div class="delivery-location">
+      <div class="location-details">
+        <span class="location-label">Delivering to</span>
+        <span class="location-name">
+          📍 {{locationCity}}, {{locationState}}
+        </span>
+      </div>
+
+      <button type="button" class="change-location-btn" (click)="changeLocation()">
+        Change Location
+      </button>
+    </div>
+
+    <!-- HEADER ACTIONS -->
+    <div class="header-actions">
+
+      <a routerLink="/search-plants" class="header-search">
+        🔍 <span>Find Plants</span>
+      </a>
+
+      <a routerLink="/wishlist" class="wishlist-link">
+        ❤️ <span>Wishlist</span>
+      </a>
+
+      <a routerLink="/cart" class="cart-link">
+        🛒 <span>Cart</span>
+        <span class="cart-count">{{cartCount}}</span>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav class="main-nav">
+
+    <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Home</a>
+
+    <a routerLink="/about" routerLinkActive="active">About Us</a>
+
+    <a routerLink="/natural-plants" routerLinkActive="active">Natural Plants</a>
+
+    <a routerLink="/artificial-plants" routerLinkActive="active">Artificial Plants</a>
+
+    <a routerLink="/plants-categories" routerLinkActive="active">Categories</a>
+
+    <a routerLink="/search-plants" routerLinkActive="active">Search Plants</a>
+
+    <a routerLink="/product-details" routerLinkActive="active">Product Details</a>
+
+    <a routerLink="/contact" routerLinkActive="active">Contact Us</a>
+
+    <a routerLink="/order-history" routerLinkActive="active">My Orders</a>
+
+    <a routerLink="/profile" routerLinkActive="active" *ngIf="isLoggedIn">
+      My Profile
+    </a>
+
+    <a routerLink="/login" class="login-link" *ngIf="!isLoggedIn">
+      Login
+    </a>
+
+    <a routerLink="/signup" class="signup-link" *ngIf="!isLoggedIn">
+      Register
+    </a>
+
+    <button *ngIf="isLoggedIn" class="logout-btn" (click)="logout()">
+      Logout
+    </button>
+
+  </nav>
+
+</header>
+
+}
+
+<!-- MAIN CONTENT -->
+<main>
+  <router-outlet></router-outlet>
+</main>
+
+<!-- FOOTER -->
+@if (!router.url.startsWith('/admin') && !router.url.startsWith('/user-dashboard')) {
+
+<footer class="footer">
+
+  <div class="footer-main">
+
+    <!-- BRAND -->
+    <div class="footer-brand">
+      <h2>🌿 Green Heaven</h2>
+
+      <p class="footer-tagline">
+        Bring Nature Into Your Home
+      </p>
+
+      <p>
+        Discover beautiful natural and artificial plants
+        to make every space greener and happier.
+      </p>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+
+      <a routerLink="/home">Home</a>
+      <a routerLink="/about">About Us</a>
+      <a routerLink="/natural-plants">Natural Plants</a>
+      <a routerLink="/artificial-plants">Artificial Plants</a>
+      <a routerLink="/plants-categories">Categories</a>
+      <a routerLink="/search-plants">Search Plants</a>
+    </div>
+
+    <!-- CUSTOMER ACCOUNT -->
+    <div class="footer-links">
+      <h3>Customer Account</h3>
+
+      <a routerLink="/login">Login</a>
+      <a routerLink="/signup">Sign Up</a>
+      <a routerLink="/cart">My Cart</a>
+      <a routerLink="/wishlist">Wishlist</a>
+      <a routerLink="/order-history">My Orders</a>
+      <a routerLink="/profile">My Profile</a>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-contact">
+      <h3>Contact Information</h3>
+
+      <p>📍 Satara, Maharashtra, India</p>
+      <p>📞 Contact number available on request</p>
+      <p>✉️ info@greenplantstore.com</p>
+
+      <a href="https://www.google.com/maps?q=Satara,Maharashtra" target="_blank" rel="noopener">
+        View Store Location →
+      </a>
+    </div>
+
+  </div>
+
+  <!-- COPYRIGHT -->
+  <div class="footer-bottom">
+    <p>© 2026 Green Heaven. All Rights Reserved. 🌿</p>
+  </div>
+
+</footer>
+
+}

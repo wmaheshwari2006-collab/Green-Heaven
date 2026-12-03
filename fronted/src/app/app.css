@@ -1,0 +1,450 @@
+/* ================= GLOBAL ================= */
+
+:host {
+    display: block;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #263b2b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+main {
+    min-height: 60vh;
+}
+
+
+/* ================= MAIN HEADER ================= */
+
+.main-header {
+    width: 100%;
+    background: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 18px rgba(31, 67, 39, 0.08);
+}
+
+
+/* ================= HEADER TOP ================= */
+
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 5%;
+    gap: 25px;
+    border-bottom: 1px solid #edf1e9;
+}
+
+
+/* ================= BRAND ================= */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.brand-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edf6e8;
+    border-radius: 50%;
+    font-size: 30px;
+}
+
+.brand-text h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 800;
+    color: #245331;
+}
+
+.brand-text span {
+    display: block;
+    margin-top: 5px;
+    color: #7b8b78;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+/* ================= DELIVERY LOCATION ================= */
+
+.delivery-location {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 14px;
+    background: #f5f9f2;
+    border: 1px solid #e3eddf;
+    border-radius: 10px;
+}
+
+.location-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.location-label {
+    font-size: 11px;
+    color: #849184;
+}
+
+.location-name {
+    font-size: 13px;
+    font-weight: bold;
+    color: #245331;
+}
+
+.change-location-btn {
+    display: inline-block;
+    position: relative;
+    z-index: 9999;
+    pointer-events: auto;
+    border: 2px solid #2e713d;
+    background: #ffffff;
+    color: #2e713d;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.change-location-btn:hover {
+    background: #2e713d;
+    color: white;
+}
+
+/* ================= HEADER ACTIONS ================= */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.header-actions a {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+    padding: 11px 15px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.header-search {
+    color: #315a38;
+    background: #f1f7ed;
+}
+
+.header-search:hover {
+    background: #e2efdb;
+}
+
+.wishlist-link {
+    color: #5b615b;
+    background: #fff4f4;
+}
+
+.wishlist-link:hover {
+    background: #ffe6e6;
+}
+
+.cart-link {
+    color: white;
+    background: #2e713d;
+}
+
+.cart-link:hover {
+    background: #20552d;
+    transform: translateY(-2px);
+}
+
+.cart-count {
+    min-width: 22px;
+    height: 22px;
+    padding: 2px 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    color: #2e713d;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+
+/* ================= NAVIGATION ================= */
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 12px 4%;
+    background: #f8faf6;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: #455b48;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 11px 13px;
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+.main-nav a:hover {
+    color: #246033;
+    background: #e9f3e5;
+}
+
+.main-nav a.active {
+    color: #286437;
+    background: #e7f2e2;
+}
+
+
+/* ================= LOGIN ================= */
+
+.main-nav .login-link {
+    border: 1px solid #2e713d;
+    color: #2e713d;
+    margin-left: 8px;
+}
+
+.main-nav .login-link:hover {
+    background: #eaf4e6;
+}
+
+
+/* ================= SIGN UP ================= */
+
+.main-nav .signup-link {
+    color: white;
+    background: #2e713d;
+}
+
+.main-nav .signup-link:hover {
+    color: white;
+    background: #20552d;
+}
+
+
+/* ================= LOGOUT ================= */
+
+.logout-btn {
+    border: none;
+    background: #fff0f0;
+    color: #b33b3b;
+    padding: 10px 17px;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #ffe0e0;
+}
+
+
+/* ================= PROFESSIONAL FOOTER ================= */
+
+.footer {
+    background: #183d27;
+    color: #ffffff;
+    margin-top: 50px;
+}
+
+.footer-main {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.4fr;
+    gap: 35px;
+    padding: 45px 5%;
+}
+
+.footer-brand h2 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.footer-brand p,
+.footer-contact p {
+    color: #d6e5d8;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer-tagline {
+    font-weight: bold;
+}
+
+.footer-links,
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links h3,
+.footer-contact h3 {
+    color: #c4e6b7;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.footer-links a,
+.footer-contact a {
+    color: #d6e5d8;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover,
+.footer-contact a:hover {
+    color: #a5d6a7;
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #42634b;
+    text-align: center;
+    padding: 20px;
+}
+
+.footer-bottom p {
+    color: #d6e5d8;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* ================= TABLET ================= */
+
+@media (max-width: 1000px) {
+
+    .header-top {
+        padding: 15px 3%;
+    }
+
+    .main-nav {
+        padding: 10px 2%;
+    }
+
+    .main-nav a {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr;
+        padding: 45px 5%;
+        gap: 25px;
+    }
+
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 700px) {
+
+    .header-top {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        padding: 15px 4%;
+    }
+
+    .brand-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 25px;
+    }
+
+    .brand-text h1 {
+        font-size: 23px;
+    }
+
+    .header-actions {
+        justify-content: center;
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .header-actions a {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .main-nav {
+        justify-content: center;
+        gap: 5px;
+        padding: 10px 8px;
+    }
+
+    .main-nav a {
+        font-size: 11px;
+        padding: 9px 10px;
+    }
+
+    .main-nav .login-link {
+        margin-left: 0;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 35px 7%;
+    }
+
+    .footer-brand h2 {
+        font-size: 24px;
+    }
+
+    .footer-bottom {
+        font-size: 12px;
+    }
+
+}
+
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width: 400px) {
+
+    .header-actions a {
+        padding: 9px;
+        font-size: 11px;
+    }
+
+    .main-nav a {
+        font-size: 10px;
+        padding: 8px;
+    }
+
+    .brand-text h1 {
+        font-size: 21px;
+    }
+
+}

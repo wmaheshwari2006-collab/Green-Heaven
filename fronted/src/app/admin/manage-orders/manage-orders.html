@@ -1,0 +1,63 @@
+<div class="dash-wrapper">
+    <div class="dash-sidebar">
+        <h2>🌿 Green Heaven</h2>
+        <nav>
+            <a (click)="goDash()">🏠 Dashboard</a>
+            <a (click)="goPlants()">🌱 Manage Plants</a>
+            <a class="active">📦 Orders</a>
+            <a (click)="goUsers()">👥 Users</a>
+        </nav>
+        <button class="back-btn" (click)="goHome()">← Back to Website</button>
+    </div>
+
+    <div class="dash-main">
+        <div class="dash-top">
+            <div>
+                <h1>Manage Orders 📦</h1>
+                <p>Total {{orders.length}} orders received</p>
+            </div>
+        </div>
+
+        <div class="filter-bar">
+            <input [(ngModel)]="searchText" placeholder="🔍 Search by customer or plant..." />
+            <select [(ngModel)]="filterStatus">
+                <option value="">All Status</option>
+                <option value="Pending">Pending</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+            </select>
+        </div>
+
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Plant</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let o of filteredOrders(); let i = index">
+                        <td><b>#{{1000 + i}}</b></td>
+                        <td>
+                            <div><b>{{o.customer}}</b><small>{{o.email}}</small></div>
+                        </td>
+                        <td>{{o.plant}}</td>
+                        <td><b>₹{{o.price}}</b></td>
+                        <td><span class="badge" [class.del]="o.status=='Delivered'"
+                                [class.can]="o.status=='Cancelled'">{{o.status}}</span></td>
+                        <td class="actions">
+                            <button *ngIf="o.status=='Pending'" class="edit-btn" (click)="markDelivered(o)">✅
+                                Deliver</button>
+                            <button class="del-btn" (click)="deleteOrder(o)">🗑️</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

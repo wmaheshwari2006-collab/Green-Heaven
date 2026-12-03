@@ -1,0 +1,287 @@
+<!-- ================= HERO BANNER ================= -->
+<section class="hero">
+    <div class="hero-content">
+
+        <span class="hero-badge">🌿 YOUR HOME, YOUR GREEN SPACE</span>
+
+        <h1>
+            Bring Nature<br>
+            <span>Into Your Home</span>
+        </h1>
+
+        <p>
+            Discover beautiful greenery for every corner.
+            Make your home fresh, peaceful and full of life.
+        </p>
+
+        <div class="hero-buttons">
+            <button class="hero-primary" (click)="scrollToPlants()">
+                Shop Plants →
+            </button>
+
+            <button class="hero-secondary" routerLink="/plants-categories">
+                Explore Categories
+            </button>
+        </div>
+
+        <div class="hero-features">
+            <span>🌱 Natural Plants</span>
+            <span>🌸 Artificial Plants</span>
+            <span>🪴 Beautiful Collections</span>
+            <span>💚 Bring Home Happiness</span>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= ABOUT SECTION ================= -->
+<section class="about" id="about">
+
+    <span class="about-label">WELCOME TO GREEN HEAVEN</span>
+
+    <h2>Grow Happiness, One Plant at a Time 🌱</h2>
+
+    <p>
+        Discover Natural and Artificial Plants that bring beauty,
+        freshness and a touch of nature into your everyday living.
+        Find the perfect greenery for your home.
+    </p>
+
+</section>
+
+
+<!-- ================= SEARCH SECTION ================= -->
+<section class="search-section">
+
+    <div class="search-heading">
+        <span>FIND YOUR GREEN FRIEND</span>
+        <h2>Search Your Favourite Plant 🌿</h2>
+        <p>Find the perfect plant for your home.</p>
+    </div>
+
+    <div class="search-box">
+        <span class="search-icon">🔍</span>
+
+        <input type="text" placeholder="Search plants by name..." [(ngModel)]="searchText">
+
+    </div>
+
+    <div class="cart-info">
+        🛒 Items in Cart: <strong>{{cartCount}}</strong>
+    </div>
+
+</section>
+
+
+<!-- ================= SEARCH RESULTS ================= -->
+<section class="search-results" *ngIf="searchText.trim()">
+
+    <h2>🌿 Search Results</h2>
+
+    <p *ngIf="loading">Loading plants...</p>
+
+    <p class="error-message" *ngIf="errorMessage">
+        {{errorMessage}}
+    </p>
+
+    <div class="plants" *ngIf="!loading && !errorMessage">
+
+        <div class="plant" *ngFor="let plant of filteredPlants">
+
+            <img [src]="plant.image" [alt]="plant.name">
+
+            <h3>{{plant.name}}</h3>
+
+            <p class="plant-price">₹{{plant.price}}</p>
+
+            <button [routerLink]="getPlantRoute(plant)">
+                View Details
+            </button>
+
+            <button (click)="addToCart(plant)">
+                🛒 Add to Cart
+            </button>
+
+        </div>
+
+    </div>
+
+    <p *ngIf="!loading && !errorMessage && filteredPlants.length === 0">
+        No plants found. Please try another name.
+    </p>
+
+</section>
+
+
+<!-- ================= SHOP BY PLANT TYPE ================= -->
+<section class="choose-section">
+
+    <div class="section-heading">
+        <span>EXPLORE OUR COLLECTION</span>
+        <h2>Choose Your Plants</h2>
+        <p>Find greenery that matches your lifestyle.</p>
+    </div>
+
+    <div class="choose-container">
+
+        <div class="choose-card natural-card">
+
+            <div class="choose-icon">🌱</div>
+
+            <h3>Natural Plants</h3>
+
+            <p>
+                Bring freshness, natural beauty and greenery
+                into your home.
+            </p>
+
+            <button routerLink="/natural-plants">
+                Explore Natural Plants →
+            </button>
+
+        </div>
+
+
+        <div class="choose-card artificial-card">
+
+            <div class="choose-icon">🌸</div>
+
+            <h3>Artificial Plants</h3>
+
+            <p>
+                Add timeless decorative greenery with
+                beautiful low-maintenance plants.
+            </p>
+
+            <button routerLink="/artificial-plants">
+                Explore Artificial Plants →
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SHOP BY CATEGORY ================= -->
+<section class="category-section">
+
+    <div class="section-heading">
+        <span>PLANTS FOR EVERY SPACE</span>
+        <h2>Shop By Category</h2>
+        <p>Explore plants for every corner of your home.</p>
+    </div>
+
+    <div class="category-container">
+
+        <div class="category-card" [routerLink]="['/search-plants']" [queryParams]="{plantType: 'Indoor'}">
+
+            <div class="category-icon">🪴</div>
+            <h3>Indoor Plants</h3>
+            <p>Bring life to your interiors</p>
+
+        </div>
+
+
+        <div class="category-card" [routerLink]="['/search-plants']" [queryParams]="{plantType: 'Outdoor'}">
+
+            <div class="category-icon">🌳</div>
+            <h3>Outdoor Plants</h3>
+            <p>Greenery for your outdoor space</p>
+
+        </div>
+
+
+        <div class="category-card" [routerLink]="['/search-plants']" [queryParams]="{plantType: 'Succulent'}">
+
+            <div class="category-icon">🌵</div>
+            <h3>Succulent Plants</h3>
+            <p>Small plants with unique beauty</p>
+
+        </div>
+
+
+        <div class="category-card" [routerLink]="['/search-plants']" [queryParams]="{plantType: 'Hanging'}">
+
+            <div class="category-icon">🌿</div>
+            <h3>Hanging Plants</h3>
+            <p>Beautiful hanging greenery</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PLANT CARE TIPS ================= -->
+<section class="tips-section">
+
+    <div class="section-heading">
+        <span>HELP YOUR PLANTS THRIVE</span>
+        <h2>Plant Care Tips 🌿</h2>
+        <p>A little care makes a big difference.</p>
+    </div>
+
+    <div class="tips-container">
+
+        <div class="tip-card">
+
+            <div class="tip-icon">💧</div>
+
+            <h3>Watering</h3>
+
+            <p>
+                Water your plants according to their individual needs
+                and keep the soil healthy.
+            </p>
+
+        </div>
+
+
+        <div class="tip-card">
+
+            <div class="tip-icon">☀️</div>
+
+            <h3>Sunlight</h3>
+
+            <p>
+                Give your plants suitable sunlight for
+                healthy and beautiful growth.
+            </p>
+
+        </div>
+
+
+        <div class="tip-card">
+
+            <div class="tip-icon">🌱</div>
+
+            <h3>Plant Care</h3>
+
+            <p>
+                Remove dry leaves and keep your plants
+                clean and well maintained.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= BOTTOM BANNER ================= -->
+<section class="home-bottom-banner">
+
+    <h2>Make Your Space a Little Greener 🌿</h2>
+
+    <p>Discover your favourite plants at Green Heaven.</p>
+
+    <button routerLink="/plants-categories">
+        Explore All Plants →
+    </button>
+
+</section>

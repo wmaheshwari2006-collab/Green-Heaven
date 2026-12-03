@@ -1,0 +1,95 @@
+<div class="admin-container">
+
+    <aside class="sidebar">
+        <h2>🌿 Green Heaven</h2>
+        <h3>Admin Panel</h3>
+
+        <nav>
+            <a routerLink="/admin/dashboard">📊 Dashboard</a>
+            <a routerLink="/admin/plants">🌱 Manage Plants</a>
+            <a routerLink="/admin/contacts" class="active">📩 Contacts</a>
+            <a routerLink="/home">🏠 Back to Home</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header>
+            <h1>Contact Messages</h1>
+            <p>Manage customer enquiries</p>
+        </header>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <h3>Total Messages</h3>
+                <p>{{ contacts.length }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Unread Messages</h3>
+                <p>{{ unreadCount }}</p>
+            </div>
+
+        </div>
+
+        <section class="messages">
+
+            <h2>Customer Messages</h2>
+
+            <p *ngIf="loading">Loading Contacts...</p>
+
+            <p *ngIf="errorMessage">{{ errorMessage }}</p>
+
+            <table *ngIf="!loading && !errorMessage">
+
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Subject</th>
+                        <th>Message</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr *ngFor="let contact of contacts">
+
+                        <td>{{ contact.name }}</td>
+                        <td>{{ contact.email }}</td>
+                        <td>{{ contact.subject }}</td>
+                        <td>{{ contact.message }}</td>
+
+                        <td>
+                            <span [class.unread]="!contact.isRead" [class.read]="contact.isRead">
+                                {{ contact.isRead ? 'Read' : 'Unread' }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <button *ngIf="!contact.isRead" class="read-btn" (click)="markAsRead(contact._id)">
+                                Mark as Read
+                            </button>
+
+                            <button class="delete-btn" (click)="deleteContact(contact._id)">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr *ngIf="contacts.length === 0">
+                        <td colspan="6">No contact messages available.</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</div>

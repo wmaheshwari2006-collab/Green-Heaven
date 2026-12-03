@@ -1,0 +1,54 @@
+<div class="contact-wrapper">
+    <div class="header">
+        <h1>🌿 Contact Green Heaven</h1>
+        <p>We'd love to hear from you. Bring nature into your home!</p>
+    </div>
+
+    <div class="main-card">
+        <!-- LEFT - INFO -->
+        <div class="info-side">
+            <h2>Get In Touch</h2>
+            <p class="sub">Have questions about our plants or orders? We'd love to hear from you.</p>
+
+            <div class="info-item">
+                <div class="icon">📍</div>
+                <div><b>Our Location</b><br>Satara, Maharashtra, India - 415001</div>
+            </div>
+            <div class="info-item">
+                <div class="icon">📞</div>
+                <div><b>Phone Number</b><br>+91 9518945972<br>Available on request</div>
+            </div>
+            <div class="info-item">
+                <div class="icon">✉️</div>
+                <div><b>Email Address</b><br>support@greenheaven.com<br>Reply within 24 hours</div>
+            </div>
+            <div class="info-item">
+                <div class="icon">⏰</div>
+                <div><b>Customer Support</b><br>Mon - Sat: 9AM - 7PM</div>
+            </div>
+
+            <div class="map-box">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3818.6!2d74.18!3d17.68!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTfCsDQwJzQ4LjAiTiA3NMKwMTAnNDguMCJF!5e0!3m2!1sen!2sin!4v1"
+                    loading="lazy"></iframe>
+            </div>
+        </div>
+
+        <!-- RIGHT - FORM -->
+        <div class="form-side">
+            <h2>Send us a Message</h2>
+            <div class="form-grid">
+                <input type="text" placeholder="Full Name *" [(ngModel)]="form.name">
+                <input type="email" placeholder="Email Address *" [(ngModel)]="form.email">
+                <input type="text" placeholder="Phone Number" [(ngModel)]="form.phone">
+                <input type="text" placeholder="Subject (e.g. Order Inquiry)" [(ngModel)]="form.subject">
+                <textarea rows="5" placeholder="Your Message... Tell us how we can help you"
+                    [(ngModel)]="form.message"></textarea>
+                <button (click)="sendMessage()" [disabled]="isLoading">
+                    {{ isLoading ? 'Sending...' : 'Send Message 🚀' }}
+                </button>
+            </div>
+            <p class="note">* We respect your privacy. Your information is safe with us.</p>
+        </div>
+    </div>
+</div>

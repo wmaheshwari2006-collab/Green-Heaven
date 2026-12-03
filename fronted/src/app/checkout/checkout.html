@@ -1,0 +1,44 @@
+<div class="checkout-container">
+
+    <h1>🌿 Green Heaven Checkout</h1>
+    <p>Complete Your Order</p>
+
+    <div class="checkout-box">
+
+        <h2>Customer Details</h2>
+
+        <form (ngSubmit)="placeOrder()">
+
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter your name" [(ngModel)]="customerName" name="customerName" required>
+
+            <label>Mobile Number</label>
+            <input type="tel" placeholder="Enter mobile number" [(ngModel)]="mobileNumber" name="mobileNumber"
+                maxlength="10" minlength="10" pattern="[0-9]{10}" inputmode="numeric" required>
+
+            <label>Delivery Address</label>
+            <textarea placeholder="Enter your full address" [(ngModel)]="address" name="address" required>
+      </textarea>
+
+            <h2>🛒 Order Summary</h2>
+
+            <div *ngFor="let item of cart">
+                <p>
+                    {{ item.name }} -
+                    ₹{{ item.price }} × {{ item.quantity }}
+                </p>
+            </div>
+
+            <p>Product Total: ₹{{ totalAmount }}</p>
+            <p>Delivery: Free</p>
+
+            <h3>Total Amount: ₹{{ totalAmount }}</h3>
+
+            <button type="submit">
+                Place Order 🌿
+            </button>
+
+        </form>
+
+    </div>
+</div>

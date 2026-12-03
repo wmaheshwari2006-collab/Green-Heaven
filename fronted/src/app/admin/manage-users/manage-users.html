@@ -1,0 +1,64 @@
+<div class="page">
+    <!-- CENTER TITLE - Feedback Sarkha -->
+    <div class="center-title">
+        <h1>Manage Users</h1>
+        <p>View and manage all your Green Heaven customers</p>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+        <div class="s-card">
+            <div class="s-icon">👥</div>
+            <div class="s-label">Total Users</div>
+            <div class="s-value">245</div>
+        </div>
+        <div class="s-card">
+            <div class="s-icon">✅</div>
+            <div class="s-label">Active Users</div>
+            <div class="s-value">210</div>
+        </div>
+        <div class="s-card">
+            <div class="s-icon">🆕</div>
+            <div class="s-label">New This Month</div>
+            <div class="s-value">18</div>
+        </div>
+        <div class="s-card">
+            <div class="s-icon">🛒</div>
+            <div class="s-label">Total Orders</div>
+            <div class="s-value">1,240</div>
+        </div>
+    </div>
+
+    <!-- SEARCH + TABLE -->
+    <div class="table-card">
+        <div class="table-top">
+            <h2>All Users</h2>
+            <input placeholder="🔍 Search users..." class="search" />
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Orders</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let u of users">
+                    <td>
+                        <div class="cust"><b>{{u.initials}}</b> {{u.name}}</div>
+                    </td>
+                    <td>{{u.email}}</td>
+                    <td>{{u.phone}}</td>
+                    <td class="bold">{{u.orders}}</td>
+                    <td><span class="badge" [class.inactive]="u.status==='Inactive'">{{u.status}}</span></td>
+                    <td><button class="view">View</button><button class="del">Delete</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

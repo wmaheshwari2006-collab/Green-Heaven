@@ -1,0 +1,68 @@
+<div class="wrap">
+    <div class="header">
+        <h1>Customer Feedback Center</h1>
+        <p>Monitor and manage customer feedback to improve your plant store experience</p>
+    </div>
+
+    <div class="stats">
+        <div class="card"><small>Total Feedbacks</small>
+            <h2>{{stats.total}}</h2><span class="green">+12% from last month ↗</span>
+        </div>
+        <div class="card"><small>Average Rating</small>
+            <h2>{{stats.avgRating}} ★</h2><span>Based on 128 reviews</span>
+        </div>
+        <div class="card"><small>Positive Feedback</small>
+            <h2>{{stats.positive}}%</h2><span class="green">+3% from last month ↗</span>
+        </div>
+        <div class="card red"><small>Low Ratings</small>
+            <h2>{{stats.lowRating}}</h2><span class="down">-2% from last month ↘</span>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="form-box">
+            <h3>✍️ Add New Feedback</h3>
+            <input [(ngModel)]="formData.customerName" placeholder="Customer Name - e.g. Emma Green">
+            <select [(ngModel)]="formData.product">
+                <option value="" disabled>Select Product</option>
+                <option *ngFor="let p of products" [value]="p.name">{{p.name}} - ₹{{p.price}}</option>
+            </select>
+            <div class="stars">
+                <label>Rating: </label>
+                <span *ngFor="let s of [1,2,3,4,5]" (click)="formData.rating=s"
+                    [class.active]="s<=formData.rating">★</span>
+            </div>
+            <textarea [(ngModel)]="formData.comment"
+                placeholder="The plant arrived healthy and packaging was great!"></textarea>
+            <button (click)="submitFeedback()">Submit Feedback</button>
+        </div>
+
+        <div class="table-box">
+            <div class="table-header">
+                <h3>Recent Feedbacks</h3>
+                <button class="view-btn">View All</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Product</th>
+                        <th>Rating</th>
+                        <th>Date</th>
+                        <th>Comment</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let f of feedbacks">
+                        <td><b>{{f.customerName}}</b></td>
+                        <td>{{f.product}}</td>
+                        <td class="gold">{{'★'.repeat(f.rating)}}{{'☆'.repeat(5-f.rating)}}</td>
+                        <td>{{f.createdAt | date:'MMM d, y'}}</td>
+                        <td class="comment">{{f.comment}}</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p *ngIf="feedbacks.length==0" class="empty">No feedback yet - Start by adding one!</p>
+        </div>
+    </div>
+</div>
