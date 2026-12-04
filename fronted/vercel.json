@@ -1,5 +1,6 @@
 {
-  "buildCommand": "npm install && npx ng build",
   "framework": "angular",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/frontend/browser",
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
